@@ -1,0 +1,27 @@
+version: '3'
+services:
+
+  pluk-ps-redis-api:
+    build: .
+    container_name: pluk-ps-redis-api
+    depends_on:
+      - redisdb
+    ports:
+      - "8080:8080"
+    environment:
+      SERVICE_PORT: '8080'
+      REDIS_HOST: 'redisdb'
+      REDIS_PORT: '6379'
+  redisdb:
+    image: redis:6.2-alpine
+    container_name: redisdb
+    restart: always
+    ports:
+      - '6379:6379'
+    command: redis-server --save 20 1 --loglevel warning 
+    volumes: 
+      - cache:/data
+volumes:
+  cache:
+    driver: local
+ 
